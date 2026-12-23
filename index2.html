@@ -436,7 +436,7 @@
   <!-- Top Emergency Bar -->
   <div class="topbar">
     <div class="topbar-inner">
-      <span>🚨 <strong>IGD 24 Jam:</strong> <a href="tel:0215550199">(021) 555-0199</a> (Darurat Dummy)</span>
+      <span>🚨 <strong>IGD 24 Jam:</strong> <a href="tel:0215550199">(021) 555-0199</a></span>
       <span>💬 Admin WA: <a href="https://wa.me/6281200001234" target="_blank" rel="noopener">+62 812-0000-1234</a> | Poliklinik: Sen–Sab 08:00–16:00 WIB</span>
     </div>
   </div>
@@ -468,7 +468,7 @@
   <section id="beranda" class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="badge-demo">Mode Lokal / Offline • Data Dummy</span>
+        <span class="badge-demo">Mode Lokal / Offline</span>
         <h1>Layanan Kesehatan Hangat di <span>RS DARIKITA</span></h1>
         <p>
           Dari Kita untuk Sesama, Wujudkan Sehat Bersama. Cek jadwal praktik dokter poliklinik secara interaktif,
@@ -483,7 +483,7 @@
       <div class="hero-card">
         <h3>Informasi Cepat &amp; Kontak</h3>
         <div class="info-row">
-          <span class="info-label">Alamat (Dummy)</span>
+          <span class="info-label">Alamat</span>
           <span class="info-val">Jl. Sehat Bersama No. 123, Bandung</span>
         </div>
         <div class="info-row">
@@ -531,20 +531,20 @@
   <section id="layanan">
     <div class="container">
       <h2 class="section-title">Alur Pendaftaran &amp; Informasi Pasien</h2>
-      <p class="section-sub">Ringkasan layanan dasar RS DARIKITA (seluruh nomor dan prosedur bersifat simulasi/demo).</p>
+      <p class="section-sub">Ringkasan layanan dasar RS DARIKITA.</p>
       <div class="info-grid">
         <div class="info-box">
           <h3>Alur Pendaftaran Poli</h3>
           <ul>
             <li>Cek ketersediaan jadwal &amp; kuota dokter di halaman ini.</li>
-            <li>Hubungi Admin WA (dummy) atau datang ke loket H-1 / pagi hari.</li>
+            <li>Hubungi Admin WA atau datang ke loket H-1 / pagi hari.</li>
             <li>Bawa identitas (KTP/KIA) dan kartu jaminan jika ada.</li>
             <li>Tunggu panggilan antrean di ruang tunggu poliklinik.</li>
           </ul>
         </div>
         <div class="info-box">
           <h3>Asuransi &amp; BPJS (Info Umum)</h3>
-          <p>RS DARIKITA (demo) menerima pasien umum, asuransi swasta rekanan, dan BPJS Kesehatan sesuai ketentuan rujukan berjenjang yang berlaku. Untuk kepastian kepesertaan, konfirmasi ke loket administrasi.</p>
+          <p>RS DARIKIT menerima pasien umum, asuransi swasta rekanan, dan BPJS Kesehatan sesuai ketentuan rujukan berjenjang yang berlaku. Untuk kepastian kepesertaan, konfirmasi ke loket administrasi.</p>
         </div>
         <div class="info-box">
           <h3>Jam Besuk &amp; Batas Demo</h3>
@@ -818,7 +818,7 @@
       const greetings = ["Halo!", "Hai, senang bisa membantu!", "Selamat datang di RS DARIKITA!"];
       const closings = [
         "Kalau ada jadwal lain yang ingin dicek, silakan tanya lagi ya.",
-        "Untuk simulasi pendaftaran, Anda juga bisa menghubungi Admin WA dummy di +62 812-0000-1234.",
+        "Untuk pendaftaran, Anda juga bisa menghubungi Admin WA di +62 812-0000-1234.",
         "Semoga informasinya membantu. Ada lagi yang ingin ditanyakan?"
       ];
       const pick = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -861,7 +861,7 @@
         return `${pick(greetings)} IGD RS DARIKITA ${KB_LAYANAN_RS.igd}\nUntuk kondisi gawat darurat sungguhan, segera menuju IGD terdekat atau hubungi layanan darurat setempat.`;
       }
       if (q.includes("daftar") || q.includes("pendaftaran") || q.includes("alur")) {
-        return `${pick(greetings)} Alur pendaftaran demo:\n${KB_LAYANAN_RS.alur_pendaftaran}\n\n${pick(closings)}`;
+        return `${pick(greetings)} Alur pendaftaran:\n${KB_LAYANAN_RS.alur_pendaftaran}\n\n${pick(closings)}`;
       }
       if (q.includes("bpjs") || q.includes("asuransi") || q.includes("jaminan")) {
         return `${pick(greetings)} ${KB_LAYANAN_RS.asuransi_bpjs}\n\n${pick(closings)}`;
@@ -889,10 +889,10 @@
       if (matched) {
         const docs = DOCTOR_SCHEDULES.filter(d => d.spesialisasi_poli === matched.poli);
         if (!docs.length) {
-          return `${pick(greetings)} Arahan awal mengarah ke Poli ${matched.poli} (bukan diagnosis medis), namun jadwal dokter untuk poli ini belum tersedia di dataset.`;
+          return `${pick(greetings)} Arahan awal mengarah ke Poli ${matched.poli} namun jadwal dokter untuk poli ini belum tersedia di dataset.`;
         }
         const list = docs.map(d => `• ${d.nama_dokter} — ${d.hari}, ${d.jam_mulai}–${d.jam_selesai} WIB (Kuota: ${d.kuota}, ${d.status})`).join("\n");
-        return `${pick(greetings)} Sebagai arahan awal (bukan diagnosis medis), keluhan/topik tersebut umumnya terkait dengan **Poli ${matched.poli}**.\n\nJadwal dokter Poli ${matched.poli}:\n${list}\n\n${pick(closings)}`;
+        return `${pick(greetings)} Sebagai arahan awal, keluhan/topik tersebut umumnya terkait dengan **Poli ${matched.poli}**.\n\nJadwal dokter Poli ${matched.poli}:\n${list}\n\n${pick(closings)}`;
       }
 
       // 5. Fallback jujur anti-halusinasi
